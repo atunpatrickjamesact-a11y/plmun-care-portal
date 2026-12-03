@@ -67,34 +67,51 @@ class ReportController extends Controller
 }
 
 
+
 public function edit(Report $report)
 {
+    $isAdmin = auth()->user()->role === 'admin';
+
     abort_unless(
-        $report->student_id === auth()->id(),
+        $isAdmin ||
+        (
+            (int) $report->user_id === (int) auth()->id()
+            && $report->status === 'Pending'
+        ),
         403
     );
-
-    abort_unless($report->status === 'Pending', 403);
 
     return view('reports.edit', compact('report'));
 }
 
 
+
 public function destroy(Report $report)
 {
+    $isAdmin = auth()->user()->role === 'admin';
+
     abort_unless(
-        $report->student_id === auth()->id(),
+        $isAdmin ||
+        (
+            (int) $report->user_id === (int) auth()->id()
+            && $report->status === 'Pending'
+        ),
         403
     );
 
-    abort_unless($report->status === 'Pending', 403);
-
     $report->delete();
+
+    if ($isAdmin) {
+        return redirect()
+            ->route('admin.reports')
+            ->with('success', 'Report deleted successfully.');
+    }
 
     return redirect()
         ->route('reports.mine')
         ->with('success', 'Report deleted successfully.');
 }
+
 
 
     public function update(Request $request, Report $report)

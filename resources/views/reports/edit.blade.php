@@ -6,7 +6,7 @@
 <div class="container mt-4">
     <h2>Edit Report</h2>
 
-    <form action="{{ route('reports.update', $report->id) }}"
+    <form action="{{ route('admin.reports.update', $report->id) }}"
           method="POST"
           enctype="multipart/form-data">
 
@@ -42,14 +42,15 @@
             <label>New Photo (Optional)</label>
             <input type="file"
                    name="photo"
-                   class="form-control">
+                   class="form-control"
+                   accept="image/*">
         </div>
 
         <button type="submit" class="btn btn-success">
             Save Changes
         </button>
 
-        <a href="{{ route('reports.mine') }}"
+        <a href="{{ route('admin.reports') }}"
            class="btn btn-secondary">
             Cancel
         </a>

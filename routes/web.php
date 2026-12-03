@@ -46,33 +46,24 @@ Route::middleware('auth')->group(function () {
     Route::get('/reports/{report}', [ReportController::class, 'show'])
         ->name('reports.show');
 
-    Route::middleware('admin')->group(function () {
+    Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
 
-        Route::get('/admin/dashboard', function () {
+        Route::get('/dashboard', function () {
             return view('admin.dashboard');
-        })->name('admin.dashboard');
+        })->name('dashboard');
 
-        Route::get('/admin/reports', [ReportController::class, 'index'])
-            ->name('admin.reports');
+        Route::get('/reports', [ReportController::class, 'index'])
+            ->name('reports');
 
-        Route::patch('/admin/reports/{report}', [ReportController::class, 'update'])
-            ->name('admin.reports.update');
+        Route::get('/reports/{report}/edit', [ReportController::class, 'edit'])
+            ->name('reports.edit');
+
+        Route::put('/reports/{report}', [ReportController::class, 'update'])
+            ->name('reports.update');
+
+        Route::delete('/reports/{report}', [ReportController::class, 'destroy'])
+            ->name('reports.destroy');
 
     });
-Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
-
-    Route::get('/reports', [ReportController::class, 'index'])
-        ->name('reports');
-
-    Route::get('/reports/{id}/edit', [ReportController::class, 'edit'])
-        ->name('reports.edit');
-
-    Route::put('/reports/{id}', [ReportController::class, 'update'])
-        ->name('reports.update');
-
-    Route::delete('/reports/{id}', [ReportController::class, 'destroy'])
-        ->name('reports.destroy');
-
-});
 
 });

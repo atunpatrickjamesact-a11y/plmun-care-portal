@@ -23,10 +23,10 @@
 
             <h5>Report #{{ $report->id }}</h5>
 
-            <a href="{{ route('reports.edit', $report->id) }}"
-               class="btn btn-warning btn-sm">
-                Edit
-            </a>
+        <a href="{{ route('admin.reports.edit', $report->id) }}"
+   class="btn btn-warning btn-sm">
+    Edit
+      </a>
 
             <form action="{{ route('admin.reports.destroy', $report->id) }}"
       method="POST"
