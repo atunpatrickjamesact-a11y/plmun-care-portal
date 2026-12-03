@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -31,6 +32,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/student/dashboard', function () {
         abort_unless(auth()->user()->role === 'student', 403);
+
         return view('student.dashboard');
     })->name('student.dashboard');
 
@@ -46,24 +48,30 @@ Route::middleware('auth')->group(function () {
     Route::get('/reports/{report}', [ReportController::class, 'show'])
         ->name('reports.show');
 
-    Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
+    Route::middleware('admin')
+        ->prefix('admin')
+        ->name('admin.')
+        ->group(function () {
 
-        Route::get('/dashboard', function () {
-            return view('admin.dashboard');
-        })->name('dashboard');
+            Route::get('/dashboard', function () {
+                return view('admin.dashboard');
+            })->name('dashboard');
 
-        Route::get('/reports', [ReportController::class, 'index'])
-            ->name('reports');
+            Route::get('/reports', [ReportController::class, 'index'])
+                ->name('reports');
 
-        Route::get('/reports/{report}/edit', [ReportController::class, 'edit'])
-            ->name('reports.edit');
+            Route::get('/reports/{report}/edit', [ReportController::class, 'edit'])
+                ->name('reports.edit');
 
-        Route::put('/reports/{report}', [ReportController::class, 'update'])
-            ->name('reports.update');
+            Route::match(
+                ['put', 'patch'],
+                '/reports/{report}',
+                [ReportController::class, 'update']
+            )->name('reports.update');
 
-        Route::delete('/reports/{report}', [ReportController::class, 'destroy'])
-            ->name('reports.destroy');
+            Route::delete('/reports/{report}', [ReportController::class, 'destroy'])
+                ->name('reports.destroy');
 
-    });
+        });
 
 });
