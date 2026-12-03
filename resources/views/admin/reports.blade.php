@@ -27,21 +27,10 @@
                class="btn btn-warning btn-sm">
                 Edit
             </a>
-
-            <form action="{{ route('reports.destroy', $report->id) }}"
-                  method="POST"
-                  class="d-inline"
-                  onsubmit="return confirm('Are you sure you want to delete this report?')">
-
-                @csrf
-                @method('DELETE')
-
-                <button type="submit" class="btn btn-danger btn-sm">
-                    Delete
-                </button>
-
-            </form>
-
+<a href="{{ route('admin.reports.edit', $report->id) }}"
+   class="btn btn-warning btn-sm">
+    Edit
+</a>
         </div>
 
     @endforeach

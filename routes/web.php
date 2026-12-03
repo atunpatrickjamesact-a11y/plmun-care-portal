@@ -59,5 +59,20 @@ Route::middleware('auth')->group(function () {
             ->name('admin.reports.update');
 
     });
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
+
+    Route::get('/reports', [ReportController::class, 'index'])
+        ->name('reports');
+
+    Route::get('/reports/{id}/edit', [ReportController::class, 'edit'])
+        ->name('reports.edit');
+
+    Route::put('/reports/{id}', [ReportController::class, 'update'])
+        ->name('reports.update');
+
+    Route::delete('/reports/{id}', [ReportController::class, 'destroy'])
+        ->name('reports.destroy');
+
+});
 
 });
