@@ -66,6 +66,37 @@ class ReportController extends Controller
     return view('reports.show', compact('report'));
 }
 
+
+public function edit(Report $report)
+{
+    abort_unless(
+        $report->student_id === auth()->id(),
+        403
+    );
+
+    abort_unless($report->status === 'Pending', 403);
+
+    return view('reports.edit', compact('report'));
+}
+
+
+public function destroy(Report $report)
+{
+    abort_unless(
+        $report->student_id === auth()->id(),
+        403
+    );
+
+    abort_unless($report->status === 'Pending', 403);
+
+    $report->delete();
+
+    return redirect()
+        ->route('reports.mine')
+        ->with('success', 'Report deleted successfully.');
+}
+
+
     public function update(Request $request, Report $report)
     {
         $data = $request->validate([
