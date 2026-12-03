@@ -15,24 +15,42 @@
     @endif
 
 
-<a href="{{ route('reports.edit', $report->id) }}"
-   class="btn btn-warning btn-sm">
-    Edit
-</a>
+@if($reports->count() > 0)
 
-<form action="{{ route('reports.destroy', $report->id) }}"
-      method="POST"
-      class="d-inline"
-      onsubmit="return confirm('Are you sure you want to delete this report?')">
+    @foreach($reports as $report)
 
-    @csrf
-    @method('DELETE')
+        <div class="card mb-3 p-3">
 
-    <button type="submit" class="btn btn-danger btn-sm">
-        Delete
-    </button>
-</form>
+            <h5>Report #{{ $report->id }}</h5>
 
+            <a href="{{ route('reports.edit', $report->id) }}"
+               class="btn btn-warning btn-sm">
+                Edit
+            </a>
+
+            <form action="{{ route('reports.destroy', $report->id) }}"
+                  method="POST"
+                  class="d-inline"
+                  onsubmit="return confirm('Are you sure you want to delete this report?')">
+
+                @csrf
+                @method('DELETE')
+
+                <button type="submit" class="btn btn-danger btn-sm">
+                    Delete
+                </button>
+
+            </form>
+
+        </div>
+
+    @endforeach
+
+@else
+
+    <p>No reports found.</p>
+
+@endif
 
     <div class="card shadow-sm p-3">
 
