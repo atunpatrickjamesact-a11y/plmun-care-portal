@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f5f7f4;
+    color: #26352c;
+}
+
+:root {
+    --plmun-green: #176b45;
+    --plmun-dark: #104b32;
+    --plmun-gold: #d9ad42;
+}
+
+.btn-plmun {
+    background: var(--plmun-green);
+    color: white;
+    border: none;
+}
+
+.btn-plmun:hover {
+    background: var(--plmun-dark);
+    color: white;
+}
+
+.text-plmun {
+    color: var(--plmun-green);
+}
+
+.bg-plmun {
+    background: var(--plmun-green);
+}
+
+.card {
+    border: 0;
+    border-radius: 12px;
+}
+
+.form-control,
+.form-select {
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.sidebar {
+    min-height: 100vh;
+    background: var(--plmun-dark);
+    color: white;
+}
+
+.sidebar a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    padding: 12px 15px;
+    border-radius: 7px;
+}
+
+.sidebar a:hover {
+    background: var(--plmun-green);
+}
+
+@media (max-width: 767px) {
+    .sidebar {
+        min-height: auto;
+    }
+}
